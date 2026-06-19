@@ -1,0 +1,7 @@
+proiect
+tables.txt
+lex.yy.*
+limbaj.tab.*
+*.o
+*.out
+.DS_Store

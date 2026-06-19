@@ -1,0 +1,70 @@
+int globalX;
+string titlu;
+string mesajSucces;
+bool activ;
+bool adevarat;
+
+class Calculator begin
+    int memorie;
+    string nume;
+
+    function Init(string n) -> int begin
+        memorie := 0;
+        nume := n;
+        Print(nume);
+        send_back 1;
+    end
+
+    function Aduna(int val) -> int begin
+        memorie := memorie + val;
+        Print(memorie);
+        send_back memorie;
+    end
+end
+
+function VerificaSuma(int s , bool c) -> bool begin
+    bool rez;
+    rez := true;
+    check_that(s > 50) begin
+        rez := true;
+    end
+    check_that(s <= 50) begin
+        rez := false;
+    end
+    send_back rez;
+end
+
+Calculator calc;
+//int numar;
+//float numar;
+main begin
+    adevarat := true;
+    titlu := "Start Program Calculator";
+    Print(titlu);
+
+    globalX := 10;
+    // int v;
+    calc.Init("Model_X");
+
+    as_long_as(globalX < 60) begin
+        calc.Aduna(20);
+        globalX := globalX + 20;
+    end
+    
+    //calc.inexistent := 3;
+    //activ := VerificaSuma(globalX);
+    
+    check_that(activ == adevarat) begin
+        mesajSucces := "Limita atinsa: " + "Succes";
+        Print(mesajSucces);
+    end
+    calc.memorie := 10;
+    //calc.memorie2 := 5;
+    //numar := calc.aduna2(5);
+    globalX := 1 + calc.memorie;
+    //globalX := 1+ true;
+    //globalX := calc.nume;
+    //Print(x+y);
+    Print(globalX);
+    globalX := globalX * 10 + 3;
+end
